@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi — Creative Developer & Designer</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        figma: {
+                            bg: '#FAFAFA',
+                            surface: '#FFFFFF',
+                            border: '#E5E7EB',
+                            borderHover: '#D1D5DB',
+                            text: '#111827',
+                            muted: '#6B7280',
+                            accent: '#0D99FF', // Figma Blue
+                            accentHover: '#007BE5',
+                            purple: '#A259FF', // Figma Purple
+                            green: '#0ACF83',  // Figma Green
+                        }
+                    },
+                    boxShadow: {
+                        'figma-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
+                        'figma-md': '0 4px 16px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                        'figma-lg': '0 12px 28px -4px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Subtle Figma Canvas Grid Background -->
+    <style>
+        body {
+            background-color: #FAFAFA;
+            background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Custom scrollbar for sleek look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAFA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9CA3AF;
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-figma-accent selection:text-white">
+
+    <!-- Top Navigation Bar (Glassmorphism + Figma Border) -->
+    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-figma-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Logo with Figma Selection Frame vibe -->
+            <a href="#" class="group flex items-center gap-2.5 focus:outline-none">
+                <div class="relative w-8 h-8 rounded-lg bg-figma-text text-white flex items-center justify-center font-bold text-sm shadow-figma-sm group-hover:bg-figma-accent transition-colors">
+                    R.
+                    <!-- Tiny Figma corner handles on hover -->
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-1 -left-1 w-2 h-2 bg-white border border-figma-accent"></span>
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-figma-accent"></span>
+                </div>
+                <span class="font-semibold text-base tracking-tight text-figma-text">Raka<span class="text-figma-muted font-normal">.studio</span></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-figma-muted">
+                <a href="#projects" class="hover:text-figma-text transition-colors">Karya & Proyek</a>
+                <a href="#about" class="hover:text-figma-text transition-colors">Tentang Saya</a>
+                <a href="#contact" class="hover:text-figma-text transition-colors">Kontak</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-figma-text text-white text-xs sm:text-sm font-medium hover:bg-figma-accent transition-all shadow-figma-sm active:scale-[0.98]">
+                    <span>Mulai Diskusi</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section (Mobile-First, Clean, Strategic Value Proposition) -->
+        <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="max-w-3xl">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-figma-border shadow-figma-sm mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-figma-green opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-figma-green"></span>
+                    </span>
+                    <span class="text-xs font-medium text-figma-muted">Tersedia untuk proyek freelance & kolaborasi</span>
+                </div>
+
+                <!-- Headline with Figma-like Highlight Box -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-figma-text leading-[1.15] mb-6">
+                    Merancang produk digital yang 
+                    <span class="relative inline-block px-2 py-0.5 mx-0.5 bg-blue-50/80 border border-figma-accent text-figma-accent rounded-md">
+                        fungsional
+                        <!-- Figma Bounding Box Handles -->
+                        <span class="absolute -top-1 -left-1 w-2 h-2 bg-white border border-figma-accent"></span>
+                        <span class="absolute -top-1 -right-1 w-2 h-2 bg-white border border-figma-accent"></span>
+                        <span class="absolute -bottom-1 -left-1 w-2 h-2 bg-white border border-figma-accent"></span>
+                        <span class="absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-figma-accent"></span>
+                    </span>
+                    & berpusat pada pengguna.
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-base sm:text-lg text-figma-muted leading-relaxed mb-8 max-w-2xl">
+                    Halo, saya <strong class="font-semibold text-figma-text">Raka Pratama</strong> — Product Designer & Frontend Developer. Berikut adalah kurasi proyek pilihan mulai dari sistem desain, aplikasi web, hingga eksperimen antarmuka interaktif.
+                </p>
+
+                <!-- Action Buttons & Quick Stats -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                    <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-figma-accent text-white font-medium text-sm hover:bg-figma-accentHover transition-all shadow-figma-md active:scale-[0.98]">
+                        <span>Jelajahi Semua Proyek</span>
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                    </a>
+                    <button onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white border border-figma-border text-figma-text font-medium text-sm hover:border-figma-borderHover hover:bg-gray-50 transition-all shadow-figma-sm active:scale-[0.98]">
+                        <i data-lucide="copy" class="w-4 h-4 text-figma-muted"></i>
+                        <span id="copyBtnText">Salin Email Saya</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Showcase Section -->
+        <section id="projects" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <!-- Section Header & Category Filter -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-figma-accent mb-2">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span>Showcase Karya</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-figma-text">Proyek Pilihan</h2>
+                </div>
+
+                <!-- Filter Pills (Scrollable on Mobile) -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="filterContainer">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-figma-text text-white transition-all whitespace-nowrap shadow-figma-sm">
+                        Semua (6)
+                    </button>
+                    <button data-filter="web" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white text-figma-muted border border-figma-border hover:text-figma-text hover:border-figma-borderHover transition-all whitespace-nowrap">
+                        Web App
+                    </button>
+                    <button data-filter="uiux" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white text-figma-muted border border-figma-border hover:text-figma-text hover:border-figma-borderHover transition-all whitespace-nowrap">
+                        UI/UX & Design System
+                    </button>
+                    <button data-filter="mobile" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white text-figma-muted border border-figma-border hover:text-figma-text hover:border-figma-borderHover transition-all whitespace-nowrap">
+                        Mobile App
+                    </button>
+                </div>
+            </div>
+
+            <!-- Responsive Cards Grid (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Cards will be dynamically injected here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- About / Workflow Section (Bento Grid Style ala Figma) -->
+        <section id="about" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="bg-white rounded-2xl border border-figma-border p-6 sm:p-10 shadow-figma-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="inline-block px-3 py-1 rounded-md bg-purple-50 text-figma-purple text-xs font-semibold mb-4">
+                            Pendekatan Kerja
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-figma-text mb-4">
+                            Menjembatani estetika desain dan performa kode.
+                        </h3>
+                        <p class="text-figma-muted text-sm sm:text-base leading-relaxed mb-6">
+                            Setiap proyek yang saya bangun selalu dimulai dari pemahaman mendalam terhadap masalah pengguna, dilanjutkan dengan pembuatan prototipe interaktif di Figma, dan diakhiri dengan pengembangan kode yang bersih, cepat, serta responsif di semua ukuran layar.
+                        </p>
+                        
+                        <!-- Tech & Tool Stack Pills -->
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-figma-bg border border-figma-border text-xs font-medium text-figma-text">Figma</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-figma-bg border border-figma-border text-xs font-medium text-figma-text">React / Next.js</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-figma-bg border border-figma-border text-xs font-medium text-figma-text">Tailwind CSS</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-figma-bg border border-figma-border text-xs font-medium text-figma-text">TypeScript</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-figma-bg border border-figma-border text-xs font-medium text-figma-text">Design Systems</span>
+                        </div>
+                    </div>
+
+                    <!-- Mini Metrics Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                        <div class="p-5 rounded-xl bg-figma-bg border border-figma-border">
+                            <div class="text-2xl sm:text-3xl font-bold text-figma-text mb-1">25+</div>
+                            <div class="text-xs text-figma-muted">Proyek Selesai</div>
+                        </div>
+                        <div class="p-5 rounded-xl bg-figma-bg border border-figma-border">
+                            <div class="text-2xl sm:text-3xl font-bold text-figma-accent mb-1">4+ Thn</div>
+                            <div class="text-xs text-figma-muted">Pengalaman Digital</div>
+                        </div>
+                        <div class="p-5 rounded-xl bg-figma-bg border border-figma-border col-span-2 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-semibold text-figma-text">Fokus Utama</div>
+                                <div class="text-xs text-figma-muted mt-0.5">SaaS, E-Commerce & Dashboard</div>
+                            </div>
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-figma-accent flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Call to Action Footer Section -->
+        <section id="contact" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="rounded-2xl bg-figma-text text-white p-8 sm:p-12 relative overflow-hidden shadow-figma-lg">
+                <!-- Subtle Decorative Grid inside dark card -->
+                <div class="relative z-10 max-w-2xl">
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
+                        Punya ide proyek menarik? Mari wujudkan bersama.
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base mb-8 leading-relaxed">
+                        Saya terbuka untuk diskusi proyek baru, peluang kerja sama produk digital, atau sekadar bertukar pikiran seputar desain dan teknologi.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="mailto:halo@rakastudio.id" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-figma-accent text-white font-medium text-sm hover:bg-figma-accentHover transition-all">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>Kirim Email</span>
+                        </a>
+                        <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm border border-white/15 transition-all">
+                            <span>halo@rakastudio.id</span>
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-figma-border bg-white py-8 px-4 sm:px-6 lg:px-8 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-figma-muted">
+            <p>&copy; 2026 Raka.studio — Dibuat dengan presisi & desain bersih.</p>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-figma-text transition-colors flex items-center gap-1.5">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="hover:text-figma-text transition-colors flex items-center gap-1.5">
+                    <i data-lucide="dribbble" class="w-4 h-4"></i>
+                    <span>Dribbble</span>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-figma-text transition-colors flex items-center gap-1.5">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal (Interactive Preview) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-gray-900/50 backdrop-blur-xs transition-opacity" aria-hidden="true">
+        <div class="bg-white w-full max-w-2xl rounded-2xl border border-figma-border shadow-figma-lg overflow-hidden transform transition-all max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-figma-border flex items-center justify-between bg-figma-bg">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                    <span id="modalCategory" class="ml-2 text-xs font-medium text-figma-muted">Kategori</span>
+                </div>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg text-figma-muted hover:text-figma-text hover:bg-gray-200/60 transition-colors" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                <div class="rounded-xl overflow-hidden border border-figma-border bg-gray-100 aspect-video">
+                    <img id="modalImage" src="" alt="Preview Proyek" class="w-full h-full object-cover">
+                </div>
+
+                <div>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-figma-text mb-2">Judul Proyek</h3>
+                    <p id="modalDesc" class="text-sm sm:text-base text-figma-muted leading-relaxed">Deskripsi lengkap proyek.</p>
+                </div>
+
+                <!-- Highlights / Fitur Utama -->
+                <div class="bg-figma-bg rounded-xl p-4 border border-figma-border">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-figma-text mb-3">Sorotan & Hasil Utama</h4>
+                    <ul id="modalHighlights" class="space-y-2 text-xs sm:text-sm text-figma-muted">
+                        <!-- List injected via JS -->
+                    </ul>
+                </div>
+
+                <!-- Tags -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-figma-muted mb-2.5">Teknologi & Tools</h4>
+                    <div id="modalTags" class="flex flex-wrap gap-2">
+                        <!-- Tags injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer (Strategic Access Links) -->
+            <div class="px-6 py-4 border-t border-figma-border bg-figma-bg flex flex-col sm:flex-row items-center justify-end gap-3">
+                <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-figma-border text-figma-text text-sm font-medium hover:bg-gray-50 transition-colors">
+                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                    <span>Source Code / Figma</span>
+                </a>
+                <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-figma-accent text-white text-sm font-medium hover:bg-figma-accentHover transition-colors shadow-figma-sm">
+                    <span>Kunjungi Live Project</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-figma-text text-white px-4 py-3 rounded-xl shadow-figma-lg flex items-center gap-2.5 text-sm font-medium border border-gray-700">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-figma-green"></i>
+            <span id="toastMessage">Email berhasil disalin ke clipboard!</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data Proyek Portofolio (Mudah ditambah atau diubah sesuai kebutuhan)
+        const projectsData = [
+            {
+                id: 1,
+                title: "FinTrack — SaaS Analytics Dashboard",
+                category: "web",
+                categoryLabel: "Web App",
+                year: "2026",
+                summary: "Platform manajemen arus kas dan analitik keuangan real-time untuk UMKM dengan visualisasi data interaktif.",
+                fullDescription: "FinTrack dirancang untuk menyederhanakan laporan keuangan kompleks menjadi insight visual yang mudah dipahami pemilik bisnis. Dilengkapi fitur ekspor otomatis dan prediksi arus kas.",
+                image: "https://placehold.co/800x500/EEF2FF/0D99FF?text=FinTrack+SaaS+Dashboard",
+                tags: ["React", "Tailwind CSS", "Chart.js", "Figma"],
+                highlights: [
+                    "Meningkatkan efisiensi pembacaan laporan keuangan harian hingga 45%.",
+                    "Arsitektur komponen modular dengan mode gelap dan terang.",
+                    "Performa skor Lighthouse 99/100 pada perangkat mobile & desktop."
+                ],
+                liveUrl: "https://example.com",
+                repoUrl: "https://github.com"
+            },
+            {
+                id: 2,
+                title: "NusaUI — Multi-Brand Design System",
+                category: "uiux",
+                categoryLabel: "UI/UX & Design System",
+                year: "2026",
+                summary: "Sistem desain komprehensif dengan 120+ komponen aksesibel, design tokens, dan dokumentasi terpadu.",
+                fullDescription: "NusaUI dibangun untuk mempercepat kolaborasi antara desainer dan developer. Menggunakan variabel Figma terbaru untuk mendukung pergantian tema instan.",
+                image: "https://placehold.co/800x500/F3E8FF/A259FF?text=NusaUI+Design+System",
+                tags: ["Figma Variables", "Design Tokens", "Storybook", "WCAG AA"],
+                highlights: [
+                    "Mengurangi waktu handoff desain ke engineering sebesar 60%.",
+                    "Mendukung penuh standar aksesibilitas kontras warna WCAG AA.",
+                    "Tersedia dalam paket library Figma dan komponen React."
+                ],
+                liveUrl: "https://figma.com",
+                repoUrl: "https://github.com"
+            },
+            {
+                id: 3,
+                title: "KopiKita — Mobile Ordering & Loyalty",
+                category: "mobile",
+                categoryLabel: "Mobile App",
+                year: "2025",
+                summary: "Aplikasi pemesanan kopi tanpa antre dengan sistem gamifikasi poin loyalitas dan pembayaran instan.",
+                fullDescription: "Merancang ulang pengalaman memesan kopi harian agar dapat diselesaikan dalam kurang dari 3 ketukan layar, terintegrasi dengan berbagai dompet digital.",
+                image: "https://placehold.co/800x500/ECFDF5/0ACF83?text=KopiKita+Mobile+App",
+                tags: ["UI/UX Research", "Prototyping", "React Native", "Micro-interactions"],
+                highlights: [
+                    "Tingkat konversi checkout meningkat 32% setelah penyederhanaan alur.",
+                    "Fitur kustomisasi takaran gula dan es secara visual.",
+                    "Uji kegunaan (Usability Testing) dilakukan pada 20+ pengguna aktif."
+                ],
+                liveUrl: "https://example.com",
+                repoUrl: "https://dribbble.com"
+            },
+            {
+                id: 4,
+                title: "RuangKerja — Smart Workspace Booking",
+                category: "web",
+                categoryLabel: "Web App",
+                year: "2025",
+                summary: "Aplikasi reservasi meja kerja dan ruang rapat interaktif berbasis denah lantai digital.",
+                fullDescription: "Solusi manajemen kantor hybrid yang memungkinkan karyawan memilih posisi meja kerja berdasarkan ketersediaan fasilitas dan rekan tim yang hadir.",
+                image: "https://placehold.co/800x500/F8FAFC/111827?text=RuangKerja+Booking+App",
+                tags: ["TypeScript", "Next.js", "Interactive Map", "Tailwind"],
+                highlights: [
+                    "Peta interaktif denah kantor responsif untuk layar sentuh.",
+                    "Integrasi sinkronisasi jadwal otomatis dengan Google Calendar.",
+                    "Digunakan oleh lebih dari 300 karyawan harian."
+                ],
+                liveUrl: "https://example.com",
+                repoUrl: "https://github.com"
+            },
+            {
+                id: 5,
+                title: "SehatKu — Telemedicine Patient Portal",
+                category: "uiux",
+                categoryLabel: "UI/UX & Design System",
+                year: "2025",
+                summary: "Redesign portal konsultasi dokter dan rekam medis digital yang ramah bagi pengguna lansia.",
+                fullDescription: "Fokus utama proyek ini adalah keterbacaan tipografi, hierarki informasi yang jelas, dan alur konsultasi video yang bebas hambatan.",
+                image: "https://placehold.co/800x500/EFF6FF/2563EB?text=SehatKu+Health+Portal",
+                tags: ["UX Audit", "Wireframing", "Figma", "Accessibility"],
+                highlights: [
+                    "Skor kepuasan pengguna (SUS) meningkat dari 64 menjadi 88.",
+                    "Navigasi sederhana dengan tombol aksi berukuran ergonomis.",
+                    "Sistem pengingat jadwal minum obat terintegrasi."
+                ],
+                liveUrl: "https://figma.com",
+                repoUrl: "https://dribbble.com"
+            },
+            {
+                id: 6,
+                title: "JejakLokal — Travel & Hidden Gems Guide",
+                category: "mobile",
+                categoryLabel: "Mobile App",
+                year: "2024",
+                summary: "Kurasi destinasi wisata lokal dan kuliner autentik lengkap dengan mode peta offline.",
+                fullDescription: "Membantu wisatawan menemukan tempat-tempat terbaik yang direkomendasikan warga lokal dengan fitur itinerary otomatis.",
+                image: "https://placehold.co/800x500/FFF7ED/EA580C?text=JejakLokal+Travel+App",
+                tags: ["Flutter", "UI Design", "Mapbox", "Product Strategy"],
+                highlights: [
+                    "Fitur penyusun rencana perjalanan otomatis berdasarkan durasi liburan.",
+                    "Antarmuka berbasis kartu (card-based) yang intuitif untuk satu tangan.",
+                    "Mendukung penyimpanan rute tanpa koneksi internet."
+                ],
+                liveUrl: "https://example.com",
+                repoUrl: "https://github.com"
+            }
+        ];
+
+        const projectsGrid = document.getElementById('projectsGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('projectModal');
+
+        // Render Project Cards
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(item => item.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = "group bg-white rounded-2xl border border-figma-border hover:border-figma-accent/60 shadow-figma-sm hover:shadow-figma-lg transition-all duration-300 flex flex-col overflow-hidden relative";
+                
+                card.innerHTML = `
+                    <!-- Subtle Figma Corner Indicator on Card Hover -->
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2 left-2 z-10 w-2 h-2 bg-white border border-figma-accent pointer-events-none"></span>
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2 right-2 z-10 w-2 h-2 bg-white border border-figma-accent pointer-events-none"></span>
+
+                    <!-- Thumbnail Container -->
+                    <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden border-b border-figma-border cursor-pointer" onclick="openModal(${project.id})">
+                        <img 
+                            src="${project.image}" 
+                            alt="${project.title}" 
+                            loading="lazy"
+                            onerror="this.src='https://placehold.co/800x500/F3F4F6/6B7280?text=Project+Preview'"
+                            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                        >
+                        <!-- Category Badge Overlay -->
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs border border-figma-border text-[11px] font-semibold text-figma-text shadow-figma-sm">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2 py-1 rounded-md bg-figma-text/80 backdrop-blur-xs text-[11px] font-medium text-white">
+                                ${project.year}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 onclick="openModal(${project.id})" class="text-lg font-bold text-figma-text group-hover:text-figma-accent transition-colors cursor-pointer mb-2 line-clamp-1">
+                                ${project.title}
+                            </h3>
+                            <p class="text-sm text-figma-muted leading-relaxed mb-4 line-clamp-2">
+                                ${project.summary}
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Tech Tags -->
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                ${project.tags.slice(0, 3).map(tag => `
+                                    <span class="px-2.5 py-1 rounded-md bg-figma-bg border border-figma-border text-[11px] font-medium text-figma-muted">
+                                        ${tag}
+                                    </span>
+                                `).join('')}
+                            </div>
+
+                            <!-- Strategic Action Footer (Direct Access + Detail Preview) -->
+                            <div class="pt-4 border-t border-figma-border flex items-center justify-between gap-2">
+                                <button onclick="openModal(${project.id})" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-figma-text hover:text-figma-accent transition-colors py-1">
+                                    <span>Studi Kasus</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+
+                                <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-figma-bg hover:bg-figma-accent text-figma-text hover:text-white border border-figma-border hover:border-figma-accent text-xs font-medium transition-all" title="Buka Proyek">
+                                    <span>Buka Link</span>
+                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+
+            // Re-initialize Lucide Icons for newly rendered elements
+            lucide.createIcons();
+        }
+
+        // Filter Button Event Listeners
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all buttons
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-figma-text', 'text-white', 'active');
+                    b.classList.add('bg-white', 'text-figma-muted', 'border', 'border-figma-border');
+                });
+
+                // Activate clicked button
+                btn.classList.remove('bg-white', 'text-figma-muted', 'border', 'border-figma-border');
+                btn.classList.add('bg-figma-text', 'text-white', 'active');
+
+                const category = btn.getAttribute('data-filter');
+                renderProjects(category);
+            });
+        });
+
+        // Open Project Modal
+        function openModal(id) {
+            const project = projectsData.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modalCategory').textContent = `${project.categoryLabel} • ${project.year}`;
+            document.getElementById('modalImage').src = project.image;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalDesc').textContent = project.fullDescription;
+            document.getElementById('modalLiveLink').href = project.liveUrl;
+            document.getElementById('modalRepoLink').href = project.repoUrl;
+
+            // Populate Highlights
+            const highlightsList = document.getElementById('modalHighlights');
+            highlightsList.innerHTML = project.highlights.map(item => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-figma-green shrink-0 mt-0.5"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            // Populate Tags
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = project.tags.map(tag => `
+                <span class="px-3 py-1 rounded-lg bg-figma-bg border border-figma-border text-xs font-medium text-figma-text">
+                    ${tag}
+                </span>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        // Close Project Modal
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside dialog
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Copy Email Function (Using execCommand fallback for iframe compatibility)
+        function copyEmail() {
+            const email = "halo@rakastudio.id";
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast("Email (" + email + ") berhasil disalin!");
+        }
+
+        // Show Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initial Render on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects('all');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
